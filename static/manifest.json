@@ -1,0 +1,19 @@
+{
+  "name": "Spiritual G-Code",
+  "short_name": "S-GCode",
+  "description": "Decode the universe's source code — astrology, natal charts, daily transits, AI-powered insights",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "icons": [
+    {
+      "src": "/static/preview/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

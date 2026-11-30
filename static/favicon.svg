@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#0D1117"/>
+  <g fill="none" stroke="#00FF41" stroke-width="4" stroke-linecap="round">
+    <path d="M96 28 v34"/>
+    <path d="M96 78 v34"/>
+    <path d="M96 128 v34"/>
+    <path d="M48 48 v40"/>
+    <path d="M144 48 v40"/>
+    <path d="M48 104 v40"/>
+    <path d="M144 104 v40"/>
+    <path d="M48 48 L96 62 L144 48"/>
+    <path d="M48 88 L96 88 L144 88"/>
+    <path d="M48 104 L96 104 L144 104"/>
+    <path d="M48 144 L96 144 L144 144"/>
+    <path d="M48 88 L96 62 L144 88"/>
+    <path d="M48 88 L96 104 L144 88"/>
+  </g>
+  <circle cx="96" cy="28" r="10" fill="#00FF41"/>
+  <circle cx="48" cy="48" r="9" fill="#00FF41"/>
+  <circle cx="144" cy="48" r="9" fill="#00FF41"/>
+  <circle cx="48" cy="88" r="9" fill="#00FF41"/>
+  <circle cx="96" cy="88" r="9" fill="#00FF41"/>
+  <circle cx="144" cy="88" r="9" fill="#00FF41"/>
+  <circle cx="48" cy="104" r="9" fill="#00FF41"/>
+  <circle cx="96" cy="104" r="9" fill="#00FF41"/>
+  <circle cx="144" cy="104" r="9" fill="#00FF41"/>
+  <circle cx="96" cy="144" r="9" fill="#00FF41"/>
+  <circle cx="96" cy="178" r="9" fill="#00FF41"/>
+</svg>
