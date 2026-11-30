@@ -251,9 +251,7 @@ class GeminiGCodeClient:
             "score": self._calculate_gcode_score(transit_data),
         }
 
-    def generate_spiritual_patch_note(
-        self, daily_gcode: Dict, platform: str = "twitter"
-    ) -> str:
+    def generate_spiritual_patch_note(self, daily_gcode: Dict, platform: str = "twitter") -> str:
         """Generate social media content"""
 
         template = self._load_template(f"patch_note_{platform}")
@@ -268,9 +266,7 @@ class GeminiGCodeClient:
 
         return response.text
 
-    def _build_daily_prompt(
-        self, natal_data: Dict, transit_data: Dict, preferences: Optional[Dict]
-    ) -> str:
+    def _build_daily_prompt(self, natal_data: Dict, transit_data: Dict, preferences: Optional[Dict]) -> str:
         """Build structured prompt for daily G-Code"""
 
         # Load base template
@@ -282,9 +278,7 @@ class GeminiGCodeClient:
             moon_sign=natal_data["moon_sign"],
             ascendant=natal_data["ascendant"],
             major_transits=self._format_transits(transit_data),
-            user_tone=preferences.get("tone", "inspiring")
-            if preferences
-            else "inspiring",
+            user_tone=preferences.get("tone", "inspiring") if preferences else "inspiring",
         )
 
         return prompt
@@ -755,9 +749,7 @@ from ai_engine.calculator import GCodeCalculator
 class TestGCodeCalculator:
     def test_calculate_transits(self):
         calculator = GCodeCalculator()
-        result = calculator.calculate_transits(
-            birth_date="1990-06-15", location="Taipei, Taiwan", target_date="2025-01-06"
-        )
+        result = calculator.calculate_transits(birth_date="1990-06-15", location="Taipei, Taiwan", target_date="2025-01-06")
         assert "sun" in result
         assert "moon" in result
         assert "aspects" in result

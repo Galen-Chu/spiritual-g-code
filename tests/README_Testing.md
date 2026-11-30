@@ -194,9 +194,7 @@ def test_calculate_transits():
 ```python
 def test_calculate_intensity():
     calculator = MockGCodeCalculator()
-    result = calculator.calculate_g_code_intensity(
-        {"aspects": [...], "moon_phase": "full"}
-    )
+    result = calculator.calculate_g_code_intensity({"aspects": [...], "moon_phase": "full"})
     assert 1 <= result["score"] <= 100
     assert result["intensity_level"] in ["low", "medium", "high", "intense"]
 ```

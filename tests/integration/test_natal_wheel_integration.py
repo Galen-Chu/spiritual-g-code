@@ -199,7 +199,7 @@ def test_javascript_files():
         if os.path.exists(js_file):
             size = os.path.getsize(js_file)
             lines = 0
-            with open(js_file, "r", encoding="utf-8") as f:
+            with open(js_file, encoding="utf-8") as f:
                 lines = len(f.readlines())
             print(f"[OK] {js_file}")
             print(f"  Size: {size} bytes")
@@ -220,7 +220,7 @@ def test_template_files():
     all_exist = True
     for template_file in template_files:
         if os.path.exists(template_file):
-            with open(template_file, "r", encoding="utf-8") as f:
+            with open(template_file, encoding="utf-8") as f:
                 content = f.read()
                 size = len(content)
             print(f"[OK] {template_file}")
@@ -256,7 +256,7 @@ def test_url_routing():
 
     # Check views_html.py
     try:
-        with open("api/views_html.py", "r", encoding="utf-8") as f:
+        with open("api/views_html.py", encoding="utf-8") as f:
             content = f.read()
 
         if "def wheel_view" in content:
@@ -277,7 +277,7 @@ def test_url_routing():
 
     # Check core/urls.py
     try:
-        with open("core/urls.py", "r", encoding="utf-8") as f:
+        with open("core/urls.py", encoding="utf-8") as f:
             content = f.read()
 
         if "wheel_view" in content:
@@ -305,7 +305,7 @@ def test_api_endpoint():
 
     # Check api/views.py
     try:
-        with open("api/views.py", "r", encoding="utf-8") as f:
+        with open("api/views.py", encoding="utf-8") as f:
             content = f.read()
 
         if "class NatalWheelView" in content:
@@ -329,7 +329,7 @@ def test_api_endpoint():
 
     # Check api/urls.py
     try:
-        with open("api/urls.py", "r", encoding="utf-8") as f:
+        with open("api/urls.py", encoding="utf-8") as f:
             content = f.read()
 
         if "NatalWheelView" in content:

@@ -91,22 +91,10 @@ def update(self, instance, validated_data):
 
     # Check if birth data changed
     birth_data_changed = (
-        (
-            "birth_date" in validated_data
-            and validated_data["birth_date"] != instance.birth_date
-        )
-        or (
-            "birth_time" in validated_data
-            and validated_data["birth_time"] != instance.birth_time
-        )
-        or (
-            "birth_location" in validated_data
-            and validated_data["birth_location"] != instance.birth_location
-        )
-        or (
-            "timezone" in validated_data
-            and validated_data["timezone"] != instance.timezone
-        )
+        ("birth_date" in validated_data and validated_data["birth_date"] != instance.birth_date)
+        or ("birth_time" in validated_data and validated_data["birth_time"] != instance.birth_time)
+        or ("birth_location" in validated_data and validated_data["birth_location"] != instance.birth_location)
+        or ("timezone" in validated_data and validated_data["timezone"] != instance.timezone)
     )
 
     # Store old data for logging
@@ -131,9 +119,7 @@ def update(self, instance, validated_data):
 
             new_chart_data = calculator.calculate_natal_chart(
                 birth_date=instance.birth_date,
-                birth_time=instance.birth_time.strftime("%H:%M")
-                if instance.birth_time
-                else None,
+                birth_time=instance.birth_time.strftime("%H:%M") if instance.birth_time else None,
                 birth_location=instance.birth_location,
                 timezone=instance.timezone,
             )
@@ -155,9 +141,7 @@ def update(self, instance, validated_data):
             )
 
         except Exception as e:
-            logging.getLogger(__name__).error(
-                f"Failed to recalculate natal chart: {str(e)}"
-            )
+            logging.getLogger(__name__).error(f"Failed to recalculate natal chart: {str(e)}")
 
     return instance
 ```
@@ -399,9 +383,7 @@ class UserProfileView(APIView):
         serializer = UserSerializer(request.user, data=request.data, partial=True)
         if serializer.is_valid():
             serializer.save()
-            UserActivity.objects.create(
-                user=request.user, activity_type="profile_updated"
-            )
+            UserActivity.objects.create(user=request.user, activity_type="profile_updated")
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -564,9 +546,7 @@ def export_data(self, request):
             "username": request.user.username,
             "email": request.user.email,
             "birth_date": str(request.user.birth_date),
-            "birth_time": str(request.user.birth_time)
-            if request.user.birth_time
-            else None,
+            "birth_time": str(request.user.birth_time) if request.user.birth_time else None,
             "birth_location": request.user.birth_location,
             "timezone": request.user.timezone,
             "preferred_tone": request.user.preferred_tone,
@@ -593,9 +573,7 @@ def export_data(self, request):
         pass
 
     # Get recent daily transits (last 30)
-    recent_transits = DailyTransit.objects.filter(user=request.user).order_by(
-        "-transit_date"
-    )[:30]
+    recent_transits = DailyTransit.objects.filter(user=request.user).order_by("-transit_date")[:30]
 
     export_data["daily_transits"] = [
         {
@@ -621,9 +599,7 @@ def export_data(self, request):
     ]
 
     # Get recent activity
-    activities = UserActivity.objects.filter(user=request.user).order_by("-created_at")[
-        :50
-    ]
+    activities = UserActivity.objects.filter(user=request.user).order_by("-created_at")[:50]
 
     export_data["activities"] = [
         {

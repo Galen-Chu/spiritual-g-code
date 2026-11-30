@@ -330,17 +330,13 @@ class SolarSystemTransitView(APIView):
             # Calculate solar system transits
             try:
                 calculator = GCodeCalculator()
-                solar_system_data = calculator.calculate_solar_system_transits(
-                    target_date
-                )
+                solar_system_data = calculator.calculate_solar_system_transits(target_date)
             except Exception as e:
                 # Fall back to mock calculator if PyEphem fails
                 from ai_engine.mock_calculator import MockGCodeCalculator
 
                 calculator = MockGCodeCalculator()
-                solar_system_data = calculator.calculate_solar_system_transits(
-                    target_date
-                )
+                solar_system_data = calculator.calculate_solar_system_transits(target_date)
 
             # Log activity
             UserActivity.objects.create(

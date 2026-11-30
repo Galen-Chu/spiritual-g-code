@@ -86,17 +86,11 @@ class DashboardConsumer(AsyncWebsocketConsumer):
         message_type = text_data_json.get("type", "")
 
         if message_type == "ping":
-            await self.send(
-                text_data=json.dumps(
-                    {"type": "pong", "timestamp": datetime.now().isoformat()}
-                )
-            )
+            await self.send(text_data=json.dumps({"type": "pong", "timestamp": datetime.now().isoformat()}))
 
     async def dashboard_update(self, event):
         """發送 Dashboard 更新給客戶端"""
-        await self.send(
-            text_data=json.dumps({"type": "dashboard_update", "data": event["data"]})
-        )
+        await self.send(text_data=json.dumps({"type": "dashboard_update", "data": event["data"]}))
 ```
 
 #### 3. WebSocket 路由 (core/routing.py)
@@ -384,9 +378,7 @@ class ChartAnnotation(models.Model):
         (CHART_NETWORK, "Aspects Network"),
     ]
 
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="annotations"
-    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="annotations")
 
     chart_type = models.CharField(
         max_length=50,

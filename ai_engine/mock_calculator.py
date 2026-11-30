@@ -142,7 +142,7 @@ class MockGCodeCalculator:
             sun_sign = None
             moon_sign = None
 
-            for planet_name in self.planet_periods.keys():
+            for planet_name in self.planet_periods:
                 position = self._calculate_planet_position(
                     planet_name, birth_date, seed
                 )
@@ -202,7 +202,7 @@ class MockGCodeCalculator:
 
             # Calculate current planetary positions
             transit_data = {}
-            for planet_name in self.planet_periods.keys():
+            for planet_name in self.planet_periods:
                 position = self._calculate_planet_position(
                     planet_name, target_date, self._create_seed(target_date)
                 )
@@ -429,7 +429,7 @@ class MockGCodeCalculator:
         return aspects
 
     def calculate_extended_aspects(
-        self, natal_data: dict, transit_data: dict = None
+        self, natal_data: dict, transit_data: dict | None = None
     ) -> dict:
         """
         Calculate extended aspects including asteroids and lunar nodes.
@@ -457,8 +457,8 @@ class MockGCodeCalculator:
         }
 
         # Calculate natal aspects with all celestial bodies (including asteroids)
-        for planet1_name in self.planet_periods.keys():
-            for planet2_name in self.planet_periods.keys():
+        for planet1_name in self.planet_periods:
+            for planet2_name in self.planet_periods:
                 if planet1_name >= planet2_name:  # Avoid duplicates
                     continue
 

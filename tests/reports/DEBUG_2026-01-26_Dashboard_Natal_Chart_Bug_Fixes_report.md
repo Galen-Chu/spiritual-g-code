@@ -368,9 +368,7 @@ class NatalChartCalculateView(APIView):
 
     def post(self, request):
         # Debug logging
-        logger.info(
-            f"[NatalChartCalculateView] User authenticated: {request.user.is_authenticated}"
-        )
+        logger.info(f"[NatalChartCalculateView] User authenticated: {request.user.is_authenticated}")
         logger.info(f"[NatalChartCalculateView] User: {request.user}")
 
         if not request.user.is_authenticated:

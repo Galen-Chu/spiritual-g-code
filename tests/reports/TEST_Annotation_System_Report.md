@@ -115,9 +115,7 @@ tests = [
 ]
 
 for chart_type, data_point, expected in tests:
-    annotation = ChartAnnotation(
-        user=user, chart_type=chart_type, data_point=data_point, note="Test"
-    )
+    annotation = ChartAnnotation(user=user, chart_type=chart_type, data_point=data_point, note="Test")
     assert annotation.data_point_display == expected
     print(f"✅ {chart_type}: {annotation.data_point_display}")
 ```

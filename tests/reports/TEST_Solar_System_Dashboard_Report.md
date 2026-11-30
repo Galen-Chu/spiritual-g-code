@@ -93,9 +93,7 @@
 **1. ai_engine/calculator.py (生產計算器)**
 ```python
 # 新增方法 (約 Line 319)
-def calculate_extended_aspects(
-    self, natal_data: Dict, transit_data: Dict = None
-) -> Dict:
+def calculate_extended_aspects(self, natal_data: Dict, transit_data: Dict = None) -> Dict:
     """
     計算包含小行星與月亮節點的擴展相位
 
@@ -110,9 +108,7 @@ def calculate_extended_aspects(
 **2. ai_engine/mock_calculator.py (模擬計算器)**
 ```python
 # 新增方法 (約 Line 408)
-def calculate_extended_aspects(
-    self, natal_data: Dict, transit_data: Dict = None
-) -> Dict:
+def calculate_extended_aspects(self, natal_data: Dict, transit_data: Dict = None) -> Dict:
     """
     模擬計算包含小行星與月亮節點的擴展相位
     """
@@ -700,14 +696,10 @@ natal = calc.calculate_natal_chart(
 )
 
 # 計算行運
-transits = calc.calculate_transits(
-    birth_date=date(1990, 6, 15), birth_location="New York", target_date=date.today()
-)
+transits = calc.calculate_transits(birth_date=date(1990, 6, 15), birth_location="New York", target_date=date.today())
 
 # 計算擴展相位
-extended_aspects = calc.calculate_extended_aspects(
-    natal_data=natal["chart_data"], transit_data=transits["planets"]
-)
+extended_aspects = calc.calculate_extended_aspects(natal_data=natal["chart_data"], transit_data=transits["planets"])
 
 # 生成 AI 解讀
 interpretation = ai_client.generate_daily_gcode(

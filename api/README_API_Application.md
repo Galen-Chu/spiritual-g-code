@@ -301,14 +301,10 @@ urlpatterns = [
     path("natal/wheel/", NatalWheelView.as_view(), name="natal-wheel"),
     path("gcode/", DailyTransitViewSet.as_view({"get": "list", "post": "create"})),
     path("gcode/<int:pk>/", DailyTransitViewSet.as_view({"get": "retrieve"})),
-    path(
-        "content/", GeneratedContentViewSet.as_view({"get": "list", "post": "create"})
-    ),
+    path("content/", GeneratedContentViewSet.as_view({"get": "list", "post": "create"})),
     path(
         "content/<int:pk>/",
-        GeneratedContentViewSet.as_view(
-            {"get": "retrieve", "put": "update", "delete": "destroy"}
-        ),
+        GeneratedContentViewSet.as_view({"get": "retrieve", "put": "update", "delete": "destroy"}),
     ),
     path(
         "annotations/",
@@ -316,9 +312,7 @@ urlpatterns = [
     ),
     path(
         "annotations/<int:pk>/",
-        ChartAnnotationViewSet.as_view(
-            {"get": "retrieve", "put": "update", "delete": "destroy"}
-        ),
+        ChartAnnotationViewSet.as_view({"get": "retrieve", "put": "update", "delete": "destroy"}),
     ),
     path(
         "dashboard/overview/",

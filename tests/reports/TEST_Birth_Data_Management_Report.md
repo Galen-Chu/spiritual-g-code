@@ -259,14 +259,10 @@ All actions properly logged with appropriate metadata:
 **Fix Applied:**
 ```python
 # Before (incorrect)
-response = Response(
-    json.dumps(export_data, indent=2), content_type="application/json", headers={...}
-)
+response = Response(json.dumps(export_data, indent=2), content_type="application/json", headers={...})
 
 # After (correct)
-response = HttpResponse(
-    json.dumps(export_data, indent=2), content_type="application/json"
-)
+response = HttpResponse(json.dumps(export_data, indent=2), content_type="application/json")
 response["Content-Disposition"] = f'attachment; filename="..."'
 ```
 

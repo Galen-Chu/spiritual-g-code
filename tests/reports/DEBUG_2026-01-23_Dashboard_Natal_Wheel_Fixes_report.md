@@ -124,9 +124,7 @@ def post(self, request):
                 calculator = MockGCodeCalculator()
                 chart_data = calculator.calculate_natal_chart(
                     birth_date=user.birth_date,
-                    birth_time=user.birth_time.strftime("%H:%M")
-                    if user.birth_time
-                    else None,
+                    birth_time=user.birth_time.strftime("%H:%M") if user.birth_time else None,
                     birth_location=user.birth_location,
                     timezone=user.timezone,
                 )
@@ -139,9 +137,7 @@ def post(self, request):
                 import logging
 
                 logger = logging.getLogger(__name__)
-                logger.warning(
-                    f"Failed to auto-create natal chart for user {user.username}: {e}"
-                )
+                logger.warning(f"Failed to auto-create natal chart for user {user.username}: {e}")
 
         # Create Django session for new user
         auth_login(request, user)

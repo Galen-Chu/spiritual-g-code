@@ -382,7 +382,7 @@ class GCodeCalculator:
         return aspects
 
     def calculate_extended_aspects(
-        self, natal_data: dict, transit_data: dict = None
+        self, natal_data: dict, transit_data: dict | None = None
     ) -> dict:
         """
         Calculate extended aspects including asteroids and lunar nodes.
@@ -410,8 +410,8 @@ class GCodeCalculator:
         }
 
         # Calculate natal aspects with asteroids included
-        for body1_name, body1 in self.all_celestial_bodies.items():
-            for body2_name, body2 in self.all_celestial_bodies.items():
+        for body1_name in self.all_celestial_bodies:
+            for body2_name in self.all_celestial_bodies:
                 if body1_name >= body2_name:  # Avoid duplicates
                     continue
 
@@ -440,8 +440,7 @@ class GCodeCalculator:
         if natal_data:
             # We'll calculate node positions based on the transit data
             # For now, create a simplified calculation
-            node_orb = 6793.5  # 18.6 years
-            epoch = date(2000, 1, 1)
+            date(2000, 1, 1)
 
             # Get user birth date from somewhere (this would need to be passed in)
             # For now, calculate current node positions

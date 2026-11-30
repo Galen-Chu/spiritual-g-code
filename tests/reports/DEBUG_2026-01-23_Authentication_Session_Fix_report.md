@@ -299,9 +299,7 @@ python manage.py shell -c "from django.urls import reverse; print(reverse('api-r
 # tests/integration/test_auth_flow.py
 def test_login_creates_session_and_jwt(client):
     """Test that login creates both session and JWT tokens."""
-    response = client.post(
-        "/api/auth/login/", {"username": "admin", "password": "admin123"}
-    )
+    response = client.post("/api/auth/login/", {"username": "admin", "password": "admin123"})
 
     # Check JWT tokens returned
     assert "access" in response.json()

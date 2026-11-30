@@ -180,9 +180,7 @@ class TestGCodeCalculator:
         return GCodeCalculator()
 
     def test_calculate_transits(self, calculator):
-        result = calculator.calculate_transits(
-            birth_date="1990-06-15", location="Taipei, Taiwan", target_date="2025-01-06"
-        )
+        result = calculator.calculate_transits(birth_date="1990-06-15", location="Taipei, Taiwan", target_date="2025-01-06")
         assert "sun" in result
         assert "moon" in result
         assert result is not None

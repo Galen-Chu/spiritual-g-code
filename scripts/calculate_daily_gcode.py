@@ -118,7 +118,7 @@ def calculate_all_daily_gcodes():
                 intensity_level = "low"
 
             # 5. Save or update daily transit
-            daily_transit, created = DailyTransit.objects.update_or_create(
+            _daily_transit, created = DailyTransit.objects.update_or_create(
                 user=user,
                 transit_date=tomorrow,
                 defaults={

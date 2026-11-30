@@ -41,7 +41,7 @@ class MockGeminiGCodeClient:
             # Extract key data
             sun_sign = natal_data.get("sun_sign", "Unknown")
             moon_sign = natal_data.get("moon_sign", "Unknown")
-            ascendant = natal_data.get("ascendant", "Unknown")
+            natal_data.get("ascendant", "Unknown")
 
             # Calculate G-Code score
             score = self._calculate_gcode_score(transit_data)

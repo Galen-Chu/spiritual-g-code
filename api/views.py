@@ -1372,7 +1372,7 @@ class DashboardChartsView(APIView):
 
                 # Add planets as nodes
                 planets = transit_data.get("planets", {})
-                for planet_name, planet_data in planets.items():
+                for planet_name in planets:
                     nodes.append(
                         {
                             "id": planet_name,
@@ -1425,7 +1425,6 @@ class DashboardChartsView(APIView):
         """Get planet group for visualization."""
         personal = ["sun", "moon", "mercury", "venus", "mars"]
         social = ["jupiter", "saturn"]
-        outer = ["uranus", "neptune", "pluto"]
 
         if planet_name.lower() in personal:
             return "personal"

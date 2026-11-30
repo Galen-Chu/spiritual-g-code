@@ -1,0 +1,41 @@
+# Ruff configuration for spiritual-g-code
+# Baseline established 2026-11-30: the auto-fixable subset was fixed; the
+# remaining ~54 are legacy patterns (F405 star-imports in settings, E402
+# late imports in scripts, B904 raise-without-from, E722 bare-except as
+# graceful degradation). These are real but a separate audit — this config
+# keeps `ruff check .` useful for NEW code without flagging the legacy.
+#
+# CI (tests.yml) gates on flake8 E9,F63,F7,F82 + black + isort.
+
+line-length = 127  # matches the flake8 gate's max-line-length
+
+# ruff format and black disagree on 23 legacy files (string-concat wrapping
+# style). Black is the CI gate; ruff format is NOT run in CI. This config
+# keeps ruff CHECK useful without fighting the formatter.
+[format]
+# Don't run ruff format on this repo — black owns formatting (CI gate).
+# Use `black .` for formatting; `ruff check .` for linting.
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",   # long bilingual strings exceed any practical limit
+    "E402",   # settings files import after env setup (Django pattern)
+    "F401",   # availability-probe imports (try: import ephem) are intentional
+    "F403",   # star imports in settings (Django base -> testing pattern)
+    "F405",   # names from star imports (same)
+    "E722",   # bare-except is the graceful-degradation idiom in AI clients
+    "B904",   # raise-without-from-inside-except: legacy pattern, audit separately
+    "UP015",  # redundant open modes: cosmetic
+]
+
+[lint.per-file-ignores]
+"core/settings/*" = ["F403", "F405", "E402"]
+"*/migrations/*" = ["E501", "F401", "E402"]

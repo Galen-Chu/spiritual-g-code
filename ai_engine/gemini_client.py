@@ -262,7 +262,7 @@ class GeminiGCodeClient:
             from pathlib import Path
 
             template_path = Path(__file__).parent / "prompts" / f"{template_name}.txt"
-            with open(template_path, "r") as f:
+            with open(template_path) as f:
                 return f.read()
         except FileNotFoundError:
             # Fallback to default template
