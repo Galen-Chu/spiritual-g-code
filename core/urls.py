@@ -41,6 +41,8 @@ urlpatterns = [
     path("auth/logout/", logout_view, name="logout"),
     path("auth/register/", register_view, name="register"),
     path("auth/test-login/", test_login_view, name="test_login"),
+    # Phase 9: i18n language switcher
+    path("i18n/", include("django.conf.urls.i18n")),
     # API - JWT Authentication with Session support
     path("api/auth/login/", CustomLoginView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

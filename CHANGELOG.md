@@ -2,6 +2,27 @@
 
 All notable changes to the Spiritual G-Code project will be documented in this file.
 
+## [Unreleased] — Roadmap
+
+### Phase 9 — 多語系 i18n（planned 2026-11-30）
+- Bilingual Imperative 兌現：dashboard 中文化（Django i18n＋模板 `{% trans %}`＋zh_Hant locale）
+
+### Phase 10 — PWA（planned 2026-11-30）
+- Dashboard 手機化：manifest＋service worker＋安全區＋觸控目標——psychological PWA 模式複用
+
+### Future Enhancements (Wishlist — not scheduled)
+- PDF Reports - Generate downloadable PDF reports ~~done via ?as=pdf (0.8.0)~~
+- CSV Export - Export raw data as CSV ~~done via ?as=csv (0.8.0)~~
+- ~~Mobile app - React Native or PWA~~ → Phase 10
+- ~~Multi-language support - Chinese, Spanish, etc.~~ → Phase 9
+- Community features - Share, Comment, Like
+- Premium subscriptions - Stripe integration
+- AI-powered recommendations
+- Wearable device integration
+- Global G-Code network
+- Research partnerships
+- Enterprise features
+
 ## [0.8.0] - 2026-11-30
 
 ### Added — data export in three formats (Phase 8, wishlist convergence)
