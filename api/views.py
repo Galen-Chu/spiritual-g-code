@@ -2,6 +2,7 @@
 API Views for Spiritual G-Code.
 """
 
+import io
 from datetime import date, datetime, timedelta
 
 from django.contrib.auth import authenticate
@@ -265,16 +266,22 @@ class UserProfileView(APIView):
 
 
 class ExportDataView(APIView):
-    """Export user data as JSON (GDPR compliance)."""
+    """Export user data as JSON (GDPR compliance), CSV, or PDF (Phase 8)."""
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        """Export all user data as JSON."""
+        """Export all user data; ?as=csv|pdf|json (default json).
+
+        ``as`` not ``format`` — DRF reserves ``format`` for renderer
+        negotiation, and ``?format=pdf`` 404s before the view body runs.
+        """
         import json
         from datetime import datetime
 
         from .models import DailyTransit, GeneratedContent, NatalChart, UserActivity
+
+        export_format = request.query_params.get("as", "json").lower()
 
         # Collect all user data
         export_data = {
@@ -353,23 +360,171 @@ class ExportDataView(APIView):
             for activity in activities
         ]
 
+        # Log export
+        UserActivity.objects.create(
+            user=request.user,
+            activity_type="data_exported",
+            metadata={"export_type": f"full_user_data_{export_format}"},
+        )
+
+        stamp = datetime.now().strftime("%Y%m%d")
+
+        if export_format == "csv":
+            return self._csv_response(request.user.username, stamp, export_data)
+        if export_format == "pdf":
+            return self._pdf_response(request.user.username, stamp, export_data)
+
         # Create response with file download
         from django.http import HttpResponse
 
         response = HttpResponse(
             json.dumps(export_data, indent=2), content_type="application/json"
         )
-        response["Content-Disposition"] = (
-            f'attachment; filename="spiritual_gcode_data_{request.user.username}_{datetime.now().strftime("%Y%m%d")}.json"'
-        )
+        response[
+            "Content-Disposition"
+        ] = f'attachment; filename="spiritual_gcode_data_{request.user.username}_{stamp}.json"'
+        return response
 
-        # Log export
-        UserActivity.objects.create(
-            user=request.user,
-            activity_type="data_exported",
-            metadata={"export_type": "full_user_data"},
+    @staticmethod
+    def _csv_rows(export_data: dict) -> list[tuple[str, ...]]:
+        """One flat row per event, tagged with its section — the shape
+        specimen-g-code's recipes consume (declared, typed columns)."""
+        rows: list[tuple[str, ...]] = [("section", "date", "metric", "value", "detail")]
+        profile = export_data["user_profile"]
+        rows.append(
+            (
+                "profile",
+                profile["birth_date"],
+                "username",
+                profile["username"],
+                profile["birth_location"],
+            )
         )
+        chart = export_data.get("natal_chart") or {}
+        rows.append(("natal_chart", "", "sun_sign", chart.get("sun_sign", ""), ""))
+        rows.append(("natal_chart", "", "moon_sign", chart.get("moon_sign", ""), ""))
+        rows.append(("natal_chart", "", "ascendant", chart.get("ascendant", ""), ""))
+        for transit in export_data["daily_transits"]:
+            rows.append(
+                (
+                    "daily_transit",
+                    transit["date"],
+                    "g_code_score",
+                    str(transit["g_code_score"]),
+                    transit["intensity_level"],
+                )
+            )
+        for item in export_data["generated_content"]:
+            rows.append(
+                (
+                    "content",
+                    item["created_at"][:10],
+                    "content_type",
+                    item["content_type"],
+                    item["title"],
+                )
+            )
+        for activity in export_data["activities"]:
+            rows.append(
+                (
+                    "activity",
+                    activity["timestamp"][:10],
+                    "activity_type",
+                    activity["activity_type"],
+                    "",
+                )
+            )
+        return rows
 
+    def _csv_response(self, username: str, stamp: str, export_data: dict):
+        import csv
+        import io
+
+        from django.http import HttpResponse
+
+        buffer = io.StringIO(newline="")
+        writer = csv.writer(buffer, lineterminator="\n")
+        for row in self._csv_rows(export_data):
+            writer.writerow(row)
+        response = HttpResponse(
+            buffer.getvalue(), content_type="text/csv; charset=utf-8"
+        )
+        response[
+            "Content-Disposition"
+        ] = f'attachment; filename="spiritual_gcode_data_{username}_{stamp}.csv"'
+        return response
+
+    def _pdf_response(self, username: str, stamp: str, export_data: dict):
+        """Single-page PDF via a minimal, dependency-free PDF writer.
+
+        ReportLab is a heavy dependency for one report page; a 1.x PDF with
+        Helvetica text is ~100 lines of stdlib (the same zero-dependency
+        doctrine as the family's cores). Multi-page/graphics later if the
+        report grows.
+        """
+        from django.http import HttpResponse
+
+        profile = export_data["user_profile"]
+        chart = export_data.get("natal_chart") or {}
+        lines = [
+            "Spiritual G-Code - Personal Report",
+            "",
+            f"User: {profile['username']}   Generated: {stamp}",
+            f"Birth: {profile['birth_date']} {profile['birth_time'] or ''} at {profile['birth_location']}",
+            "",
+            "Natal Chart",
+            f"  Sun: {chart.get('sun_sign', '-')}   Moon: {chart.get('moon_sign', '-')}   Ascendant: {chart.get('ascendant', '-')}",
+            "",
+            "Daily Transits (most recent first)",
+        ]
+        for transit in export_data["daily_transits"][:20]:
+            themes = " ".join(f"#{t}" for t in (transit["themes"] or [])[:4])
+            lines.append(
+                f"  {transit['date']}  score {transit['g_code_score']:>3}  {transit['intensity_level']:<8} {themes}"
+            )
+        if not export_data["daily_transits"]:
+            lines.append("  (no transits recorded)")
+
+        # --- minimal PDF (single page, Helvetica 9) ---
+        def _esc(text: str) -> str:
+            return text.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
+
+        content_parts = ["BT", "/F1 9 Tf", "14 800 Td", "14 TL"]
+        for line in lines:
+            content_parts.append(f"({_esc(line)}) Tj")
+        content_parts.append("ET")
+        content = "\n".join(content_parts).encode("latin-1", "replace")
+
+        objects: list[bytes] = [
+            b"<< /Type /Catalog /Pages 2 0 R >>",
+            b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+            b"<< /Length "
+            + str(len(content)).encode()
+            + b" >>\nstream\n"
+            + content
+            + b"\nendstream",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        ]
+        out = io.BytesIO()
+        out.write(b"%PDF-1.4\n")
+        offsets = [0]
+        for i, body in enumerate(objects, start=1):
+            offsets.append(out.tell())
+            out.write(f"{i} 0 obj\n".encode() + body + b"\nendobj\n")
+        xref_pos = out.tell()
+        out.write(f"xref\n0 {len(objects) + 1}\n".encode())
+        out.write(b"0000000000 65535 f \n")
+        for offset in offsets[1:]:
+            out.write(f"{offset:010d} 00000 n \n".encode())
+        out.write(
+            f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode()
+        )
+        response = HttpResponse(content_type="application/pdf")
+        response[
+            "Content-Disposition"
+        ] = f'attachment; filename="spiritual_gcode_report_{username}_{stamp}.pdf"'
+        response.write(out.getvalue())
         return response
 
 

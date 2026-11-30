@@ -2,6 +2,27 @@
 
 All notable changes to the Spiritual G-Code project will be documented in this file.
 
+## [0.8.0] - 2026-11-30
+
+### Added — data export in three formats (Phase 8, wishlist convergence)
+- `GET /api/auth/profile/export/?as=csv` — flat event-tagged CSV
+  (section/date/metric/value/detail): the declared, typed-column shape
+  specimen-g-code's recipes consume — spiritual data can now become a
+  specimen without adapter guesswork
+- `GET /api/auth/profile/export/?as=pdf` — single-page personal report
+  (profile, natal chart, recent transits) via a minimal dependency-free
+  PDF 1.4 writer (~100 lines stdlib) — ReportLab stays out of
+  requirements for one report page; the zero-dependency doctrine holds
+- `?as=json` (default) unchanged — the GDPR full export
+- `as` not `format`: DRF reserves the `format` query param for renderer
+  negotiation, and `?format=pdf` 404s before the view body runs (found
+  the hard way, tested the fix)
+- Export activity logs carry the format (`full_user_data_csv` etc.)
+
+### Fixed
+- calculator.py class constants annotated `ClassVar` (RUF012); one
+  pre-existing black formatting drift in mock_gemini_client.py
+
 ## [0.7.0] - 2026-11-27
 
 ### Fixed — the radians bug (every body reported Aries)

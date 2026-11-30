@@ -5,6 +5,7 @@ Handles natal chart and transit calculations.
 
 import math
 from datetime import date, datetime, timedelta
+from typing import ClassVar
 
 import ephem
 import pytz
@@ -24,7 +25,7 @@ class GCodeCalculator:
 
     # Visualization radii (AU), including the derived Earth (see
     # calculate_solar_system_transits).
-    ORBITAL_RADII = {
+    ORBITAL_RADII: ClassVar[dict[str, float]] = {
         "sun": 0.0,
         "mercury": 0.39,
         "venus": 0.72,
@@ -44,7 +45,7 @@ class GCodeCalculator:
     }
 
     # (a_AU, eccentricity, inclination°, ascending node°, perihelion arg°, mean anomaly°)
-    SMALL_BODY_ELEMENTS = {
+    SMALL_BODY_ELEMENTS: ClassVar[dict[str, tuple]] = {
         "ceres": (2.7663, 0.0794, 10.588, 80.329, 73.725, 6.75),
         "pallas": (2.7728, 0.2303, 34.837, 173.07, 310.35, 62.5),
         "juno": (2.6700, 0.2568, 12.999, 169.85, 248.40, 271.0),

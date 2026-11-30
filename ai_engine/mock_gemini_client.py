@@ -439,10 +439,10 @@ Remember: You are exactly where you need to be.
                     insights[asteroid_key]["transit_sign"] = transit_pos.get(
                         "sign", "Unknown"
                     )
-                    insights[asteroid_key]["transit_activation"] = (
-                        self._get_asteroid_transit_message(
-                            asteroid_key, transit_pos.get("sign")
-                        )
+                    insights[asteroid_key][
+                        "transit_activation"
+                    ] = self._get_asteroid_transit_message(
+                        asteroid_key, transit_pos.get("sign")
                     )
 
         return insights
