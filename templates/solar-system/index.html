@@ -171,6 +171,19 @@
                 </select>
             </div>
 
+            <!-- Phase 11: Orbital Animation -->
+            <div class="flex items-center gap-2 border-l border-gcode-border pl-4">
+                <span class="control-label">Animate 軌道動畫:</span>
+                <button id="play-btn" onclick="toggleAnimation()" class="action-btn">▶ Play</button>
+                <select id="anim-speed" class="node-display-select" onchange="setAnimSpeed(this.value)">
+                    <option value="2000">1 day / 2s</option>
+                    <option value="1000" selected>1 day / 1s</option>
+                    <option value="500">1 day / 0.5s</option>
+                    <option value="200">1 day / 0.2s</option>
+                </select>
+                <span id="anim-date" class="control-label" style="color: #00FF41;"></span>
+            </div>
+
             <!-- Actions -->
             <div class="flex items-center gap-2 border-l border-gcode-border pl-4">
                 <button onclick="refreshSolarSystem()" class="action-btn">
@@ -276,6 +289,42 @@ function setLunarNodeDisplay(mode) {
 
 function exportSolarSystem() {
     solarSystemManager.exportAsPNG();
+}
+
+// Phase 11: Orbital animation — step through days, re-fetch, re-render
+let animTimer = null;
+let animDate = null;
+
+function toggleAnimation() {
+    if (animTimer) { stopAnimation(); } else { startAnimation(); }
+}
+
+function startAnimation() {
+    const btn = document.getElementById('play-btn');
+    btn.textContent = '⏸ Pause';
+    const speed = Number(document.getElementById('anim-speed').value);
+    if (!animDate) {
+        const input = document.getElementById('solar-date-input');
+        animDate = input.value ? new Date(input.value) : new Date();
+    }
+    animTimer = setInterval(() => {
+        animDate.setDate(animDate.getDate() + 1);
+        const iso = animDate.toISOString().slice(0, 10);
+        document.getElementById('anim-date').textContent = iso;
+        document.getElementById('solar-date-input').value = iso;
+        solarSystemManager.refresh(iso);
+    }, speed);
+}
+
+function stopAnimation() {
+    clearInterval(animTimer);
+    animTimer = null;
+    document.getElementById('play-btn').textContent = '▶ Play';
+    document.getElementById('anim-date').textContent = '';
+}
+
+function setAnimSpeed(ms) {
+    if (animTimer) { stopAnimation(); startAnimation(); }
 }
 </script>
 {% endblock %}
