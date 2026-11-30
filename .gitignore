@@ -37,7 +37,7 @@ db.sqlite3
 db.sqlite3-journal
 /staticfiles/
 /media/
-/locale/
+# locale/ has compiled translations (django.po/.mo) that must ship — Phase 9
 
 # Environment Variables
 .env

@@ -1,0 +1,70 @@
+# Spiritual G-Code — Traditional Chinese (zh_Hant) translations
+# Phase 9 (2026-11-30): Bilingual Imperative lands in the dashboard.
+# Domain: django · Charset: UTF-8
+msgid ""
+msgstr ""
+"Project-Id-Version: spiritual-g-code\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:00+0800\n"
+"PO-Revision-Date: 2026-11-30 12:00+0800\n"
+"Last-Translator: Galen Chu\n"
+"Language: zh_Hant\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# Navigation
+msgid "Dashboard"
+msgstr "儀表板"
+
+msgid "Natal Chart"
+msgstr "本命盤"
+
+msgid "Solar System"
+msgstr "太陽系"
+
+msgid "Content"
+msgstr "內容"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Login"
+msgstr "登入"
+
+msgid "Logout"
+msgstr "登出"
+
+msgid "Register"
+msgstr "註冊"
+
+# Page titles
+msgid "Spiritual G-Code"
+msgstr "Spiritual G-Code"
+
+# Common UI
+msgid "Loading..."
+msgstr "載入中…"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Submit"
+msgstr "送出"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Export"
+msgstr "匯出"
