@@ -2,26 +2,30 @@
 
 All notable changes to the Spiritual G-Code project will be documented in this file.
 
-## [Unreleased] — Roadmap
+## [0.11.0] - 2026-11-30
 
-### Phase 9 — 多語系 i18n（planned 2026-11-30）
-- Bilingual Imperative 兌現：dashboard 中文化（Django i18n＋模板 `{% trans %}`＋zh_Hant locale）
+### Phase 11 — orbital animation ✅
+- Play/pause button with four speed presets (1 day per 2s/1s/0.5s/0.2s)
+- Steps through dates, re-fetches transit data, updates renderer
+- Green mono date readout keeps the user oriented during animation
+- 4 tests (controls, logic, speed options, URL resolves)
 
-### Phase 10 — PWA（planned 2026-11-30）
-- Dashboard 手機化：manifest＋service worker＋安全區＋觸控目標——psychological PWA 模式複用
+## [0.10.0] - 2026-11-30
 
-### Future Enhancements (Wishlist — not scheduled)
-- PDF Reports - Generate downloadable PDF reports ~~done via ?as=pdf (0.8.0)~~
-- CSV Export - Export raw data as CSV ~~done via ?as=csv (0.8.0)~~
-- ~~Mobile app - React Native or PWA~~ → Phase 10
-- ~~Multi-language support - Chinese, Spanish, etc.~~ → Phase 9
-- Community features - Share, Comment, Like
-- Premium subscriptions - Stripe integration
-- AI-powered recommendations
-- Wearable device integration
-- Global G-Code network
-- Research partnerships
-- Enterprise features
+### Phase 10 — PWA ✅
+- manifest.json (standalone display, dark theme)
+- sw.js (app-shell cache-first, API network-only)
+- favicon.svg (tree-of-life outline on terminal dark)
+- viewport-fit=cover for notch phones
+
+## [0.9.0] - 2026-11-30
+
+### Phase 9 — i18n (Bilingual Imperative) ✅
+- LocaleMiddleware, LANGUAGES en + zh-hant, LOCALE_PATHS
+- Language switcher in nav (select + POST to /i18n/setlang/)
+- {% trans %} tags on all navigation strings
+- zh_Hant .po/.mo catalog (17 entries)
+- Pure-Python .mo compiler (scripts/compile_po.py)
 
 ## [0.8.0] - 2026-11-30
 
